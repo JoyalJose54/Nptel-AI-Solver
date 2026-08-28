@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+  <title>NPTEL Automator</title>
+</head>
+<body>
+  <div class="container">
+    <h2>NPTEL AI Solver</h2>
+    
+    <div class="api-key-section">
+      <label for="apiKey">Gemini API Key</label>
+      <input type="password" id="apiKey" placeholder="Enter Gemini API Key">
+      <button id="saveBtn" class="secondary-btn">Save Key & Load Models</button>
+      <div id="keyStatus" class="status-msg"></div>
+
+      <div style="margin-top: 12px;">
+        <label for="modelSelect">AI Model</label>
+        <select id="modelSelect" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--border-color); font-size: 0.875rem;">
+          <option value="">-- Load API Key First --</option>
+        </select>
+        <div style="font-size: 0.70rem; color: #6b7280; margin-top: 4px;">If one model gives an error, pick another (e.g. gemini-1.5-flash-8b).</div>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="action-section">
+      <p class="description">Navigate to your assignment page, then click below to solve.</p>
+      <button id="solveBtn" class="primary-btn">Solve Assignment</button>
+      <div id="solveStatus" class="status-msg"></div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
