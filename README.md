@@ -135,6 +135,6 @@ This extension is built purely for **educational and research purposes**. Users 
 
 <div align="center">
 
-Made with ❤️ for students & learners. If you find this project helpful, please consider giving it a ⭐ on GitHub!
+Made for students & learners. If you find this project helpful, please consider giving it a ⭐ on GitHub!
 
 </div>
