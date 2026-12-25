@@ -7,7 +7,6 @@
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue.svg?style=for-the-badge&logo=googlechrome)](https://developer.chrome.com/docs/extensions/mv3/intro/)
 [![Google Gemini API](https://img.shields.io/badge/Google%20Gemini-API%20Vision-4285F4?style=for-the-badge&logo=google)](https://aistudio.google.com/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
 ---
 
@@ -24,8 +23,8 @@
 - 🧠 **Multimodal AI Solver:** Seamlessly processes both text-based questions and visual data (diagrams, math formulas, image options) using Gemini Vision models.
 - ⚡ **Automated DOM Scraping:** Intelligently extracts question text, associated option elements, radio buttons, and checkboxes from NPTEL page structures.
 - 🎯 **One-Click Auto Fill:** Automatically selects the correct options on the assignment page upon receiving AI responses.
-- 🔄 **Dynamic Model Switcher:** Automatically fetches available Gemini models (`gemini-1.5-flash`, `gemini-1.5-pro`, `gemini-2.0-flash`, etc.) associated with your API key, allowing instant fallbacks if rate limits occur.
-- 🔒 **Privacy-First & Secure:** Your Gemini API Key is stored safely in `chrome.storage.local`. All API communications occur directly between your browser and Google's servers without any intermediate backend or analytics.
+- 🔄 **Model Switcher:** Loads the Gemini models your API key can use, so you can pick another one if you hit a rate limit.
+- 🔒 **No Extra Server:** The extension talks directly to Google's Gemini API. There is no backend and no analytics.
 
 ---
 
@@ -56,7 +55,7 @@ flowchart TD
 
 1. **Clone or Download the Repository:**
    ```bash
-   git clone https://github.com/your-username/nptel-ai-solver.git
+   git clone https://github.com/JoyalJose54/Nptel-AI-Solver.git
    ```
    *(Or download the repository ZIP file and extract it).*
 
@@ -81,10 +80,10 @@ flowchart TD
    - Click the extension icon in your Chrome toolbar.
    - Paste your Gemini API key in the input field.
    - Click **Save Key & Load Models**.
-   - *(Optional)* Choose your preferred AI model from the dropdown menu (e.g., `gemini-1.5-flash`).
+   - *(Optional)* Choose your preferred AI model from the dropdown menu from the list. If the default model is no longer offered, choose a newer one.
 
 3. **Solve Assignments:**
-   - Open any **NPTEL / Swayam assignment page** (e.g., `onlinecourses.nptel.ac.in/...`).
+   - Open an **NPTEL assignment page** on `onlinecourses.nptel.ac.in`. Other Swayam sites are not supported yet.
    - Open the extension popup and click **Solve Assignment**.
    - Sit back while the extension extracts questions, queries Gemini, and selects the right choices!
 
@@ -111,9 +110,10 @@ flowchart TD
 ## 🔒 Security & Privacy
 
 > [!IMPORTANT]
-> - **No Third-Party Servers:** Your API key is stored locally in your browser's extension storage (`chrome.storage.local`).
+> - **API key:** stored unencrypted in the browser's extension storage (`chrome.storage.local`). Use a key made only for this extension, set a usage limit on it, and delete it when you are done.
+> - **What is sent:** question text, options and images from the assignment page go to Google.
 > - **Direct Connection:** Communication is routed directly between your browser and `generativelanguage.googleapis.com`.
-> - **Zero Tracking:** No personal data, tracking tokens, or assignment history is collected or uploaded anywhere.
+> - **No tracking:** the extension itself collects nothing.
 
 ---
 
@@ -123,7 +123,14 @@ flowchart TD
 | :--- | :--- |
 | **"Gemini API key missing"** | Enter your API key in the extension popup and click "Save Key & Load Models". |
 | **"Error: Please refresh the assignment page"** | Refresh the NPTEL assignment tab and click "Solve Assignment" again. |
-| **Model returns 429 / Rate Limit** | Select a different model from the model dropdown (e.g. switch from `gemini-1.5-flash` to `gemini-1.5-pro` or `gemini-2.0-flash`). |
+| **Model returns 429 / Rate Limit** | Select a different model from the model dropdown from the list loaded for your key. |
+
+---
+
+## ⚠️ Limitations
+
+- AI answers can be wrong, and the extension does not show the model's reasoning. Check every answer.
+- It depends on the NPTEL page layout and may stop working if the site changes.
 
 ---
 
